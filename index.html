@@ -74,7 +74,7 @@
       !function (f, b, e, v, n, t, s) {
         if (f.fbq) return; n = f.fbq = function () {
           n.callMethod ?
-          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            n.callMethod.apply(n, arguments) : n.queue.push(arguments)
         };
         if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
         n.queue = []; t = b.createElement(e); t.async = !0;
@@ -459,6 +459,14 @@
       line-height: 0.96
     }
 
+    .hero-big {
+      font-size: clamp(6.2rem, 10.5vw, 9.8rem);
+      line-height: 0.88;
+      letter-spacing: -0.06em;
+      display: inline-block;
+      font-weight: 700;
+    }
+
     .hero h1 .hl {
       position: relative;
       display: inline-block;
@@ -488,7 +496,10 @@
     .hero h1 .serif-i {
       font-weight: 500;
       white-space: nowrap;
-      display: inline-block
+      display: inline-block;
+      font-size: clamp(3.2rem, 5.2vw, 5.2rem);
+      line-height: 1;
+      margin-top: .3rem;
     }
 
     .hero .lead {
@@ -1891,39 +1902,42 @@
         max-width: 540px
       }
 
-   /* ONLY HERO MAIN HEADING */
-.hero-left > .hero-title {
-  font-size: clamp(3.8rem, 6vw, 6.5rem);
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 1;
-}
+      /* ONLY HERO MAIN HEADING */
+      .hero-big {
+        font-size: clamp(4.8rem, 10vw, 7rem);
+        line-height: 0.89;
+        letter-spacing: -0.06em;
+      }
 
-/* Tablet */
-@media (max-width: 768px) {
-  .hero-left > .hero-title {
-    font-size: clamp(3.4rem, 7vw, 4.5rem);
-  }
-}
+      /* Mobile */
+      @media (max-width: 600px) {
+        .hero-big {
+          font-size: clamp(4.8rem, 19vw, 5.9rem);
+          line-height: 0.9;
+        }
+      }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .hero-left > .hero-title {
-    font-size: clamp(2.8rem, 9vw, 3.5rem);
-    line-height: 1.05;
-  }
-}
+      /* Small Mobile */
+      @media (max-width: 390px) {
+        .hero-big {
+          font-size: 4.6rem;
+        }
+      }
 
-/* Small mobile */
-@media (max-width: 360px) {
-  .hero-left > .hero-title {
-    font-size: 2.6rem;
-  }
-}
+      /* Small mobile */
+      @media (max-width: 375px) {
+        .hero-big {
+          font-size: 4.3rem;
+        }
+
+        .hero-title .serif-i {
+          font-size: 2.1rem;
+        }
+      }
 
       .review-grid {
         grid-template-columns: 1fr;
-        gap: 1.2rem
+        gap: 1.2rem;
       }
 
       .steps {
@@ -2364,37 +2378,27 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-left">
-          <div class="hero-chips reveal">
-            <span class="chip lime">+ hub of OG creators to scale your brands</span>
-            <span class="chip paper">+ MSME REGISTERED</span>
-          </div>
 
 
           <h1 class="reveal hero-title" data-d="1">
-  <span class="hl">Turn Influence,</span><br>
-  <span class="serif-i">into real ROI.</span>
-</h1>
+            <span class="hero-big">Turn <span class="hero-icon"
+                style="font-size:0.65em; vertical-align:middle; margin-left:6px; color:#101010;">↗</span></span><br>
+            <span class="hero-big hl">Influence,</span><br>
+            <span class="serif-i">into real ROI.</span>
+          </h1>
 
-          <p class="lead reveal" data-d="2">We connect ambitious brands with vetted creators to drive <b>predictable
-              revenue and authentic acquisition</b>. Not just vanity impressions.</p>
+          <p class="lead reveal" data-d="2">
+            <b>We help brands 10x their revenue through strategic influencer marketing.</b>
+            <br>
+            - 500+ vetted micro & macro creators across 20+ niches in India.
+          </p>
 
           <div class="guar reveal" data-d="2">
             <span class="gk">Zero fluff metrics. 100% campaign transparency.</span>
             <span class="gt">Real creators. Real reach. Real revenue.</span>
           </div>
 
-          <div class="stat-box reveal" data-d="2">
-            <div class="cell">
-              <div class="v num"><span data-count="2" data-dec="0">0</span></div>
-              <div class="k">IN-HOUSE TECHNOLOGY</div>
-              <div class="sub">Built for creator discovery & campaign management</div>
-            </div>
-            <div class="cell">
-              <div class="v num"><span data-count="500" data-dec="0">0</span>+</div>
-              <div class="k">VETTED CREATORS</div>
-              <div class="sub">In our verified network</div>
-            </div>
-          </div>
+
 
           <div class="hero-cta reveal" data-d="3">
             <a href="#book" class="btn btn-lime">Book a strategy call <svg viewBox="0 0 24 24" fill="none"
@@ -2419,8 +2423,7 @@
             <hr class="dashed" />
 
             <!-- Form submission: Instant fail-safe handling with server API and Netlify Forms -->
-            <form action="thank-you.html" id="leadForm" method="POST" name="oghub-leads"
-              data-netlify="true" novalidate>
+            <form action="thank-you.html" id="leadForm" method="POST" name="oghub-leads" data-netlify="true" novalidate>
               <!-- FormSubmit Configurations -->
               <input type="hidden" name="_next" id="formNextUrl" value="thank-you.html" />
               <input type="hidden" name="_subject" value="New Lead: OG Hub Strategy Call Request" />
@@ -2610,13 +2613,48 @@
       </div>
     </section>
 
+    <!-- PROCESS -->
+    <section class="process" id="process">
+      <div class="wrap">
+        <div class="eyebrow"><span class="idx">01</span><span class="rule"></span>HOW WE WORK</div>
+        <h2 class="reveal">From first call to <span class="serif-i">viral scale.</span></h2>
+        <div class="steps">
+          <div class="step reveal" data-d="1">
+            <div class="step-top"><span class="step-no">01</span><span class="step-dur">15–20 min</span></div>
+            <h3>Discovery Phase</h3>
+            <p>We review your business goals, target audience, margins, and market positioning. If influencer marketing
+              isn't the right fit, we tell you upfront.</p>
+          </div>
+          <div class="step dark reveal" data-d="2">
+            <div class="step-top"><span class="step-no">02</span><span class="step-dur">48 Hours</span></div>
+            <h3>Strategy &amp; Matchmaking</h3>
+            <p>We craft a tailored campaign blueprint: shortlisting creators matching your exact ICP, mapping viral
+              content angles, and defining deliverables.</p>
+          </div>
+          <div class="step reveal" data-d="3">
+            <div class="step-top"><span class="step-no">03</span><span class="step-dur">Week 1–2</span></div>
+            <h3>Execution &amp; Approvals</h3>
+            <p>We handle outreach, contracts, gifting dispatch, and creative approvals—all visible inside your real-time
+              OG Hub Client Portal.</p>
+          </div>
+          <div class="step reveal" data-d="4">
+            <div class="step-top"><span class="step-no">04</span><span class="step-dur">Ongoing</span></div>
+            <h3>Scale &amp; Whitelisting</h3>
+            <p>We track reach, engagement, and conversion metrics, repurposing top-performing creator UGC into high-ROAS
+              paid ad assets.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- CAMPAIGN POSSIBILITIES -->
     <section class="campaigns" id="campaigns">
       <div id="results" style="position:relative;top:-90px" aria-hidden="true"></div>
       <div class="wrap">
         <div class="campaigns-head reveal">
           <div>
-            <div class="eyebrow"><span class="idx">01</span><span class="rule"></span>CAMPAIGN POSSIBILITIES</div>
+            <div class="eyebrow"><span class="idx">02</span><span class="rule"></span>CAMPAIGN POSSIBILITIES</div>
             <h2>Make your brand<br><span class="serif-i">impossible to ignore.</span></h2>
             <p>Different ways we help brands connect with audiences through creators and content.</p>
           </div>
@@ -2717,42 +2755,7 @@
       </div>
     </section>
 
-    <!-- THE OG HUB ADVANTAGE -->
-    <section class="reviews" id="reviews">
-      <div class="wrap">
-        <div class="reviews-head reveal">
-          <div>
-            <div class="eyebrow"><span class="idx">02</span><span class="rule"></span>THE OG HUB ADVANTAGE</div>
-            <h2>Not just influence.<br><span class="serif-i">Infrastructure.</span></h2>
-            <p style="font-size:1.05rem;color:var(--ink-soft);max-width:48ch;margin-top:.8rem;font-weight:500">A smarter
-              approach to influencer marketing, backed by creators, strategy and our own technology.</p>
-          </div>
-          <div class="chip lime">✦ TECH-POWERED AGENCY</div>
-        </div>
 
-        <div class="review-grid">
-          <div class="review-card reveal" data-d="1">
-            <span class="adv-num">01</span>
-            <h3 class="adv-title">A Curated Creator Network</h3>
-            <p class="adv-desc">Access a diverse network of creators across niches to find the right match for your
-              brand.</p>
-          </div>
-
-          <div class="review-card reveal" data-d="2">
-            <span class="adv-num">02</span>
-            <h3 class="adv-title">Our Own Technology</h3>
-            <p class="adv-desc">Dedicated digital platforms for creator discovery and influencer campaign management.
-            </p>
-          </div>
-
-          <div class="review-card reveal" data-d="3">
-            <span class="adv-num">03</span>
-            <h3 class="adv-title">End-to-End Campaign Support</h3>
-            <p class="adv-desc">From creator selection and coordination to content approvals and campaign execution.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ABOUT ASHUTOSH MISHRA -->
     <section class="about" id="about">
@@ -2790,7 +2793,7 @@
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </a>
-              <a href="https://www.instagram.com/oghub.in" class="btn btn-lime" target="_blank" rel="noopener"
+              <a href="https://www.instagram.com/theashuspeaks" class="btn btn-lime" target="_blank" rel="noopener"
                 aria-label="Visit Ashutosh & OG Hub on Instagram">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
@@ -2798,7 +2801,7 @@
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                 </svg>
-                Instagram: @oghub.in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                Instagram: @theashuspeaks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
                   style="width:14px;height:14px;margin-left:-2px">
                   <path d="M7 17L17 7M17 7H8M17 7v9" />
                 </svg>
@@ -2824,41 +2827,40 @@
       </div>
     </section>
 
-    <!-- PROCESS -->
-    <section class="process" id="process">
+    <!-- THE OG HUB ADVANTAGE -->
+    <section class="reviews" id="reviews">
       <div class="wrap">
-        <div class="eyebrow"><span class="idx">04</span><span class="rule"></span>HOW WE WORK</div>
-        <h2 class="reveal">From first call to <span class="serif-i">viral scale.</span></h2>
-        <div class="steps">
-          <div class="step reveal" data-d="1">
-            <div class="step-top"><span class="step-no">01</span><span class="step-dur">15–20 min</span></div>
-            <h3>Discovery Phase</h3>
-            <p>We review your business goals, target audience, margins, and market positioning. If influencer marketing
-              isn't the right fit, we tell you upfront.</p>
+        <div class="reviews-head reveal">
+          <div>
+            <div class="eyebrow"><span class="idx">04</span><span class="rule"></span>THE OG HUB ADVANTAGE</div>
+            <h2>Not just influence.<br><span class="serif-i">Infrastructure.</span></h2>
+            <p style="font-size:1.05rem;color:var(--ink-soft);max-width:48ch;margin-top:.8rem;font-weight:500">A smarter
+              approach to influencer marketing, backed by creators, strategy and our own technology.</p>
           </div>
-          <div class="step dark reveal" data-d="2">
-            <div class="step-top"><span class="step-no">02</span><span class="step-dur">48 Hours</span></div>
-            <h3>Strategy &amp; Matchmaking</h3>
-            <p>We craft a tailored campaign blueprint: shortlisting creators matching your exact ICP, mapping viral
-              content angles, and defining deliverables.</p>
+          <div class="chip lime">✦ MSME Registered</div>
+        </div>
+
+        <div class="review-grid">
+          <div class="review-card reveal" data-d="1">
+            <span class="adv-num">01</span>
+            <h3 class="adv-title">A Curated Creator Network</h3>
+            <p class="adv-desc">Access a diverse network of creators across niches to find the right match for your
+              brand.</p>
           </div>
-          <div class="step reveal" data-d="3">
-            <div class="step-top"><span class="step-no">03</span><span class="step-dur">Week 1–2</span></div>
-            <h3>Execution &amp; Approvals</h3>
-            <p>We handle outreach, contracts, gifting dispatch, and creative approvals—all visible inside your real-time
-              OG Hub Client Portal.</p>
+
+          <div class="review-card reveal" data-d="2">
+            <span class="adv-num">02</span>
+            <h3 class="adv-title">Our Own Technology</h3>
+            <p class="adv-desc">Dedicated digital platforms for creator discovery and influencer campaign management.
+            </p>
           </div>
-          <div class="step reveal" data-d="4">
-            <div class="step-top"><span class="step-no">04</span><span class="step-dur">Ongoing</span></div>
-            <h3>Scale &amp; Whitelisting</h3>
-            <p>We track reach, engagement, and conversion metrics, repurposing top-performing creator UGC into high-ROAS
-              paid ad assets.</p>
+
+          <div class="review-card reveal" data-d="3">
+            <span class="adv-num">03</span>
+            <h3 class="adv-title">End-to-End Campaign Support</h3>
+            <p class="adv-desc">From creator selection and coordination to content approvals and campaign execution.</p>
           </div>
         </div>
-        <a href="#book" class="btn btn-lime reveal">Book a strategy call <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2.4">
-            <path d="M7 17L17 7M17 7H8M17 7v9" />
-          </svg></a>
       </div>
     </section>
 
@@ -2883,7 +2885,8 @@
             <div class="qa-a">We don't deal in vanity likes or bot views. Every campaign is tracked through <b>custom
                 UTM links, exclusive discount codes, and platform analytics</b>. You receive access to our dedicated
               <b>OG Hub Client Portal</b>, where you can inspect content drafts, monitor live milestones, and review
-              comprehensive post-campaign ROI reports.</div>
+              comprehensive post-campaign ROI reports.
+            </div>
           </details>
 
           <details class="qa reveal" data-d="3">
